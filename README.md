@@ -1,5 +1,9 @@
 # Handshake Pathfinder
 
+Built for Handshake's **"Build Your Take on a Handshake Feature"** project for the Software Engineer Intern application.
+
+**Live Demo:** https://rowrow620.github.io/Handshake-Pathfinder/
+
 A hybrid job-search and qualification-audit prototype built for students navigating internship and early-career postings. It separates **work relevance** from **hard eligibility constraints**, surfaces **Near Misses** with one-click filter relaxation, and audits **Handshake profile-match badges** against the actual text of each job description.
 
 ## Problem Statement
@@ -29,26 +33,28 @@ The project is split into an offline Python ML pipeline and a zero-backend React
 
 ```
 pipeline/
-  raw_listings.json        # 7 real Handshake postings + 8 supplemental listings
+  raw_listings.json        # 7 real student-portal postings + 25 live Handshake AI / Ashby postings (32 total)
+  fetch_handshake_ashby.py # Fetches live Handshake & Handshake AI roles from Ashby's public job board API
   extract_constraints.py   # Rule + evidence-span extractor for degree, auth, clearance, and badge audits
-  build_index.py           # MiniLM embeddings, 5-axis Work-Mix scoring, PCA-128, and Sparse-to-Dense Ridge projector
+  build_index.py           # MiniLM embeddings, 5-axis Role Focus, KeyBERT+MMR keywords, PCA-128, Ridge projector
   evaluate.py              # Offline retrieval & discrepancy benchmark (BM25 vs. Dense vs. Hybrid RRF)
 web/
   src/search/
     bm25.ts                # Client-side BM25 lexical scorer
     vector.ts              # Client-side sparse-to-dense query projector + cosine similarity
     constraints.ts         # Profile-vs-JD constraint evaluator & Near-Miss blocker attribution
-    engine.ts              # Reciprocal Rank Fusion (RRF) + sentence-level span attribution
-  src/components/          # ProfileBar, JobCard, NearMissDrawer, JobDetailModal
+    engine.ts              # Reciprocal Rank Fusion (RRF), resume matching, and sentence-level span highlighting
+  src/components/          # JobCard, JobDetailPane, ResumeModal, FaqModal
 ```
 
 ### Hybrid Retrieval & Browser-Native Embeddings
 1. **Python Indexing (`pipeline/build_index.py`):**
    - Encodes every listing and individual JD sentence with `sentence-transformers/all-MiniLM-L6-v2` (384-d).
-   - Computes 5-axis **Work-Mix** distributions (`Product & UI`, `Backend & APIs`, `Data & ML`, `Systems & Embedded`, `DevTools & Infra`) from sentence-to-prototype similarities.
-   - Compresses vectors via PCA (`384 -> 128` dims, retaining `98.8%` variance) and fits a `Ridge` regression model mapping TF-IDF unigrams/bigrams (`900` terms) into the 128-d semantic space.
+   - Computes 5-axis **Role focus** distributions (`Product & UI`, `Backend & APIs`, `Data & ML`, `Systems & Embedded`, `DevTools & Infra`) from sentence-to-prototype similarities.
+   - Extracts 8 diversified **Resume keywords** per role via MiniLM cosine centrality + TF-IDF + Maximal Marginal Relevance (MMR).
+   - Compresses vectors via PCA (`384 -> 128` dims, retaining `94.9%` variance) and fits a `Ridge` regression model mapping TF-IDF unigrams/bigrams (`900` terms) into the 128-d semantic space.
 2. **Client-Side Execution (`web/src/search/`):**
-   - Arbitrary user queries are projected into the 128-d semantic space in `< 1 ms` with zero network calls or ONNX model downloads.
+   - Arbitrary user queries and resume text are projected into the 128-d semantic space in `< 1 ms` with zero network calls or ONNX model downloads.
    - Lexical BM25 and dense cosine similarity rankings are fused via Reciprocal Rank Fusion (`k = 20`).
    - Top matching JD sentences are highlighted per query.
 
@@ -75,10 +81,11 @@ uv run python build_index.py
 uv run python evaluate.py
 ```
 
-### 2. Run Frontend
+### 2. Run Frontend & Tests
 ```bash
 cd web
 npm install
+npm test
 npm run dev
 ```
 
@@ -87,6 +94,3 @@ npm run dev
 cd web
 npm run build
 ```
-
-## AI Usage Note
-AI coding assistance was used to scaffold the Python indexing pipeline, TypeScript search engine, and React UI components. All retrieval metrics, constraint extraction rules, and listing datasets were verified by running the pipeline and production build locally.

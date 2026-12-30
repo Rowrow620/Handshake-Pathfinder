@@ -339,6 +339,44 @@ textarea {
   }
 }
 
+@media (max-width: 640px) {
+  .hs-topnav {
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hs-top-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .hs-filter-bar {
+    padding: 10px 14px;
+  }
+  .hs-search-box {
+    min-width: 100%;
+    max-width: 100%;
+  }
+  .hs-filter-popover {
+    width: calc(100vw - 28px);
+    left: auto;
+    right: 0;
+  }
+  .hs-detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hs-qual-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hs-qual-status {
+    min-width: auto;
+  }
+}
+
 /* Left job list column */
 .hs-list-pane {
   border-right: 1px solid var(--border);

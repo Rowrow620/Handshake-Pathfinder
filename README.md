@@ -9,6 +9,20 @@ Inspecting real Handshake postings reveals three recurring search and matching f
 2. **Opaque Filter Exclusions:** Rigid filters (e.g., `Internship only`, strict degree level, or sponsorship flags) hide strong technical matches without showing *which* single constraint removed them.
 3. **Title Bias & Multi-Track Postings:** Identical titles hide different day-to-day work (frontend product vs. embedded firmware), while non-standard titles (*Product Engineering Intern*, *Solutions Engineering Intern*) get missed by title-first keyword search.
 
+## FAQ
+
+**What does Handshake Pathfinder do?**
+It searches internships and early-career roles by actual engineering work rather than just job titles, verifies degree and work-authorization rules directly against the job description, and surfaces strong matches you might otherwise miss.
+
+**What's a near miss?**
+A near miss is a role that matches your search well, but got filtered out by a single setting—such as job type, degree rule, or visa sponsorship. Instead of hiding it silently, Pathfinder groups it under **Near misses** with a one-click button to relax that filter.
+
+**What's Title-blind mode?**
+Title-blind mode hides company names, job titles, and apply links so you can judge roles purely on their work focus, requirements, and responsibilities. For example, a "Software Engineer Intern" might actually be embedded firmware, while a "Forward Deployed Engineer" might be the full-stack AI role you want. Toggle it off anytime to reveal the employer and apply.
+
+**How does Add resume work?**
+You can select your programming languages, education, graduation window, and work authorization, or paste your resume text. Pathfinder uses that to rank better-fitting roles higher and highlight which target keywords are already on your resume or missing.
+
 ## Architecture
 
 The project is split into an offline Python ML pipeline and a zero-backend React + TypeScript search engine:

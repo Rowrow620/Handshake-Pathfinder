@@ -8,7 +8,9 @@ A hybrid job-search and qualification-audit prototype built for students navigat
 
 ## Why I Built This
 
-While browsing internships on Handshake, I kept running into three frustrations:
+A noticeably missing feature from Handshake is a way to search by what you'll actually build—and see why a role does or doesn't fit—without reading through every description line by line.
+
+While browsing internships, three things stood out:
 
 1. **Qualification badges can be misleading:** A posting can show `"You match all qualifications. Nice!"` even when the job description restricts applicants to 3rd/4th-year undergraduates, requires U.S. citizenship or a security clearance, or says no visa sponsorship is available.
 2. **Filters hide good roles without explaining why:** Turning on a filter like `Internships only` or strict degree/visa matching silently drops relevant roles, without showing which single requirement excluded them.

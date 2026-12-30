@@ -176,7 +176,7 @@ export function App() {
       <header className="hs-topnav">
         <div className="hs-brand-group">
           <img
-            src="/handshake-logo.png"
+            src="./handshake-logo.png"
             alt="Handshake"
             style={{ width: '28px', height: '28px', borderRadius: '6px', display: 'block' }}
           />

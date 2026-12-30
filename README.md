@@ -82,3 +82,14 @@ npm run dev
 cd web
 npm run build
 ```
+
+## Design Choices, Assumptions & AI Workflow
+
+- **Architecture Choice:** Instead of deploying a Python ML backend that could cold-start or time out for reviewers, the Python pipeline (`pipeline/build_index.py`) precomputes `all-MiniLM-L6-v2` embeddings, compresses them to 128-d via PCA (`94.9%` variance), and exports a Ridge TF-IDF-to-128-d projection matrix to `web/src/data/index.json`. The React + TypeScript frontend runs BM25, dense cosine similarity, RRF, and constraint auditing entirely in the browser in `< 1 ms`.
+- **Assumptions:** Because Handshake's authenticated student-portal search cannot be queried without a user session, the dataset pairs 7 real-style student-portal postings with 25 public Handshake roles from Ashby's job board API. Constraint extraction assumes English degree/visa phrasing in job descriptions.
+- **AI Tools & Working Rules:** Built with coding-agent assistance for scaffolding the Python indexing pipeline, TypeScript search engine, and React components. Working rules: keep UI copy concise and free of debug clutter, verify every code change with `npm test` and `npm run build`, and inspect outputs against the real Handshake UI.
+- **AI Output Kept, Changed, or Thrown Out:**
+  - *Threw out:* An early dashboard layout with floating NDCG/MRR metrics, debug score numbers on every card, and a `Model info` modal, plus a proposed freeform AI chat box under each job—all replaced or dropped because they added visual clutter and risked ungrounded advice.
+  - *Changed:* Converted the initial two-column card grid into Handshake's master-detail split layout with a `Filters` popover and a `Matches` / `Near misses` tab switcher.
+  - *Kept:* The hybrid BM25 + 128-d dense RRF engine, single-constraint Near-Miss relaxation, and KeyBERT+MMR resume keyword extraction.
+

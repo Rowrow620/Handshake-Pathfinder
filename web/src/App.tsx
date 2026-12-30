@@ -199,6 +199,18 @@ export function App() {
         </div>
 
         <div className="hs-top-actions">
+          <span
+            style={{
+              fontSize: '0.74rem',
+              color: 'var(--text-dim)',
+              border: '1px solid var(--border)',
+              borderRadius: '999px',
+              padding: '3px 9px',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Prototype with made-up data
+          </span>
           <button
             type="button"
             className="hs-btn"

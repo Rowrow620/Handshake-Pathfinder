@@ -1,0 +1,78 @@
+# Handshake Pathfinder
+
+A hybrid job-search and qualification-audit prototype built for students navigating internship and early-career postings. It separates **work relevance** from **hard eligibility constraints**, surfaces **Near Misses** with one-click filter relaxation, and audits **Handshake profile-match badges** against the actual text of each job description.
+
+## Problem Statement
+
+Inspecting real Handshake postings reveals three recurring search and matching failure modes:
+1. **Misleading Qualification Badges:** Postings can display `"You match all qualifications. Nice!"` for an M.S. Computer Science profile even when the description restricts eligibility to 3rd/4th-year undergraduates, requires U.S. citizenship and security clearance, or prohibits visa sponsorship.
+2. **Opaque Filter Exclusions:** Rigid filters (e.g., `Internship only`, strict degree level, or sponsorship flags) hide strong technical matches without showing *which* single constraint removed them.
+3. **Title Bias & Multi-Track Postings:** Identical titles hide different day-to-day work (frontend product vs. embedded firmware), while non-standard titles (*Product Engineering Intern*, *Solutions Engineering Intern*) get missed by title-first keyword search.
+
+## Architecture
+
+The project is split into an offline Python ML pipeline and a zero-backend React + TypeScript search engine:
+
+```
+pipeline/
+  raw_listings.json        # 7 real Handshake postings + 8 supplemental listings
+  extract_constraints.py   # Rule + evidence-span extractor for degree, auth, clearance, and badge audits
+  build_index.py           # MiniLM embeddings, 5-axis Work-Mix scoring, PCA-128, and Sparse-to-Dense Ridge projector
+  evaluate.py              # Offline retrieval & discrepancy benchmark (BM25 vs. Dense vs. Hybrid RRF)
+web/
+  src/search/
+    bm25.ts                # Client-side BM25 lexical scorer
+    vector.ts              # Client-side sparse-to-dense query projector + cosine similarity
+    constraints.ts         # Profile-vs-JD constraint evaluator & Near-Miss blocker attribution
+    engine.ts              # Reciprocal Rank Fusion (RRF) + sentence-level span attribution
+  src/components/          # ProfileBar, JobCard, NearMissDrawer, JobDetailModal
+```
+
+### Hybrid Retrieval & Browser-Native Embeddings
+1. **Python Indexing (`pipeline/build_index.py`):**
+   - Encodes every listing and individual JD sentence with `sentence-transformers/all-MiniLM-L6-v2` (384-d).
+   - Computes 5-axis **Work-Mix** distributions (`Product & UI`, `Backend & APIs`, `Data & ML`, `Systems & Embedded`, `DevTools & Infra`) from sentence-to-prototype similarities.
+   - Compresses vectors via PCA (`384 -> 128` dims, retaining `98.8%` variance) and fits a `Ridge` regression model mapping TF-IDF unigrams/bigrams (`900` terms) into the 128-d semantic space.
+2. **Client-Side Execution (`web/src/search/`):**
+   - Arbitrary user queries are projected into the 128-d semantic space in `< 1 ms` with zero network calls or ONNX model downloads.
+   - Lexical BM25 and dense cosine similarity rankings are fused via Reciprocal Rank Fusion (`k = 20`).
+   - Top matching JD sentences are highlighted per query.
+
+## Offline Evaluation Results
+
+Evaluated on 6 representative student/AI search queries across the 32 real listings (`pipeline/evaluate.py`):
+
+| Method | MRR@5 | Recall@5 | NDCG@5 |
+| --- | ---: | ---: | ---: |
+| BM25 (Lexical) | 1.0000 | 0.8472 | 0.8597 |
+| Dense Projected (128-d) | 0.8333 | 0.8472 | 0.7805 |
+| **Hybrid RRF (BM25 + Dense)** | **1.0000** | **0.8472** | **0.8656** |
+
+- **Badge Discrepancy Audit:** Detected **4 / 7** real student-portal Handshake listings where the profile-match badge conflicted with extracted JD constraints (degree restriction, citizenship/clearance, or ambiguous citizenship).
+
+## Running Locally
+
+### 1. Refresh Live Handshake AI Roles, Rebuild Index & Evaluate
+```bash
+cd pipeline
+uv sync
+uv run python fetch_handshake_ashby.py
+uv run python build_index.py
+uv run python evaluate.py
+```
+
+### 2. Run Frontend
+```bash
+cd web
+npm install
+npm run dev
+```
+
+### 3. Production Build
+```bash
+cd web
+npm run build
+```
+
+## AI Usage Note
+AI coding assistance was used to scaffold the Python indexing pipeline, TypeScript search engine, and React UI components. All retrieval metrics, constraint extraction rules, and listing datasets were verified by running the pipeline and production build locally.

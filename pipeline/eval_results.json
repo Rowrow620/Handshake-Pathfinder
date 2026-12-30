@@ -1,0 +1,78 @@
+{
+  "query_count": 6,
+  "listing_count": 32,
+  "real_listing_count": 7,
+  "retrieval_metrics": {
+    "bm25": {
+      "mrr@5": 1.0,
+      "recall@5": 0.8472,
+      "ndcg@5": 0.8597
+    },
+    "dense_projected": {
+      "mrr@5": 0.8333,
+      "recall@5": 0.8472,
+      "ndcg@5": 0.7805
+    },
+    "hybrid_rrf": {
+      "mrr@5": 1.0,
+      "recall@5": 0.8472,
+      "ndcg@5": 0.8656
+    }
+  },
+  "badge_discrepancies_detected": 4,
+  "flagged_examples": [
+    {
+      "id": "hs-12243430",
+      "company": "Handshake",
+      "title": "Software Engineer Intern",
+      "discrepancies": [
+        {
+          "field": "Degree Level",
+          "badge_claim": "You match all qualifications. Nice! (Graduates by April 2028, Bachelors)",
+          "jd_reality": "Currently enrolled in an undergraduate program as a junior or senior, with an expected graduation date between Spring 2027 and Spring 2028."
+        }
+      ]
+    },
+    {
+      "id": "hs-12300688",
+      "company": "L3Harris (via SpaceJobs.Now)",
+      "title": "Intern, Software Engineer",
+      "discrepancies": [
+        {
+          "field": "Work Authorization",
+          "badge_claim": "You match all qualifications. Nice!",
+          "jd_reality": "Who can take it: the employer keeps some of its jobs for US citizens, and the posting does not say if this is one."
+        }
+      ]
+    },
+    {
+      "id": "hs-12275208",
+      "company": "Tata Consultancy Services",
+      "title": "Generative AI & Machine Learning Intern",
+      "discrepancies": [
+        {
+          "field": "Degree Level",
+          "badge_claim": "You match all qualifications. Nice! (3.0 GPA, Masters)",
+          "jd_reality": "Pursuing a bachelor's degree in Computer Science, AI, Data Science, or a related field."
+        },
+        {
+          "field": "Sponsorship",
+          "badge_claim": "You match all qualifications. Nice!",
+          "jd_reality": "Candidates must not require sponsorship now or in the future for employment."
+        }
+      ]
+    },
+    {
+      "id": "hs-11350142",
+      "company": "Naval Surface Warfare Center Dahlgren Division (NSWCDD)",
+      "title": "Computer Science Internship",
+      "discrepancies": [
+        {
+          "field": "Citizenship / Clearance",
+          "badge_claim": "You match all qualifications. Nice!",
+          "jd_reality": "U.S. citizenship."
+        }
+      ]
+    }
+  ]
+}

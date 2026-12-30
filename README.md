@@ -85,11 +85,17 @@ npm run build
 
 ## Design Choices, Assumptions & AI Workflow
 
-- **Architecture Choice:** Instead of deploying a Python ML backend that could cold-start or time out for reviewers, the Python pipeline (`pipeline/build_index.py`) precomputes `all-MiniLM-L6-v2` embeddings, compresses them to 128-d via PCA (`94.9%` variance), and exports a Ridge TF-IDF-to-128-d projection matrix to `web/src/data/index.json`. The React + TypeScript frontend runs BM25, dense cosine similarity, RRF, and constraint auditing entirely in the browser in `< 1 ms`.
-- **Assumptions:** Because Handshake's authenticated student-portal search cannot be queried without a user session, the dataset pairs 7 real-style student-portal postings with 25 public Handshake roles from Ashby's job board API. Constraint extraction assumes English degree/visa phrasing in job descriptions.
-- **AI Tools & Working Rules:** Built with coding-agent assistance for scaffolding the Python indexing pipeline, TypeScript search engine, and React components. Working rules: keep UI copy concise and free of debug clutter, verify every code change with `npm test` and `npm run build`, and inspect outputs against the real Handshake UI.
-- **AI Output Kept, Changed, or Thrown Out:**
-  - *Threw out:* An early dashboard layout with floating NDCG/MRR metrics, debug score numbers on every card, and a `Model info` modal, plus a proposed freeform AI chat box under each job—all replaced or dropped because they added visual clutter and risked ungrounded advice.
-  - *Changed:* Converted the initial two-column card grid into Handshake's master-detail split layout with a `Filters` popover and a `Matches` / `Near misses` tab switcher.
-  - *Kept:* The hybrid BM25 + 128-d dense RRF engine, single-constraint Near-Miss relaxation, and KeyBERT+MMR resume keyword extraction.
+**Why run the search in the browser instead of a Python backend?**
+Hosting a live Python ML server on a free tier often causes cold starts or timeouts when someone opens the demo. Instead, `pipeline/build_index.py` computes the `all-MiniLM-L6-v2` embeddings and a lightweight projection matrix offline and saves them to `web/src/data/index.json`. The React + TypeScript app then runs BM25, semantic matching, and requirement checks directly in the browser with zero backend latency.
+
+**What assumptions did you make?**
+Since Handshake's student-portal search requires logging in, the demo uses 7 real-style student-portal postings paired with 25 public Handshake roles from Ashby's job board API. The requirement checker also assumes job descriptions are written in English using standard degree and visa phrasing.
+
+**What AI tools did you use, and what rules did you follow?**
+I used an AI coding agent to help scaffold the Python indexing script, TypeScript search engine, and React UI. My main rules were keeping the interface clean without debug clutter, verifying every change with `npm test` and `npm run build`, and checking the layout side-by-side against Handshake's real dark-mode UI.
+
+**What's one AI output you kept, changed, or threw out—and why?**
+- **Threw out:** An early dashboard design with floating NDCG/MRR metric pills, debug scores on every card, and a `Model info` modal—plus a proposed AI chat box under each job—because they made the page feel like a developer console rather than a real Handshake screen.
+- **Changed:** Rebuilt the initial two-column card grid into Handshake's master-detail split layout with a `Filters` popover and a `Matches` / `Near misses` tab switcher.
+- **Kept:** The hybrid BM25 + embedding search, one-click Near-Miss filter relaxation, and resume keyword extraction.
 

@@ -8,7 +8,7 @@ A hybrid job-search and qualification-audit prototype built for students navigat
 
 ## Why I Built This
 
-A noticeably missing feature from Handshake is a way to search by what you'll actually build—and see why a role does or doesn't fit—without reading through every description line by line.
+Handshake makes it easy to filter by job title or location, but it is surprisingly hard to search by the actual engineering work—or tell when a qualification badge doesn't match the fine print.
 
 While browsing internships, three things stood out:
 

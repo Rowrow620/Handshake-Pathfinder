@@ -6,12 +6,13 @@ Built for Handshake's **"Build Your Take on a Handshake Feature"** project for t
 
 A hybrid job-search and qualification-audit prototype built for students navigating internship and early-career postings. It separates **work relevance** from **hard eligibility constraints**, surfaces **Near Misses** with one-click filter relaxation, and audits **Handshake profile-match badges** against the actual text of each job description.
 
-## Problem Statement
+## Why I Built This
 
-Inspecting real Handshake postings reveals three recurring search and matching failure modes:
-1. **Misleading Qualification Badges:** Postings can display `"You match all qualifications. Nice!"` for an M.S. Computer Science profile even when the description restricts eligibility to 3rd/4th-year undergraduates, requires U.S. citizenship and security clearance, or prohibits visa sponsorship.
-2. **Opaque Filter Exclusions:** Rigid filters (e.g., `Internship only`, strict degree level, or sponsorship flags) hide strong technical matches without showing *which* single constraint removed them.
-3. **Title Bias & Multi-Track Postings:** Identical titles hide different day-to-day work (frontend product vs. embedded firmware), while non-standard titles (*Product Engineering Intern*, *Solutions Engineering Intern*) get missed by title-first keyword search.
+While browsing internships on Handshake, I kept running into three frustrations:
+
+1. **Qualification badges can be misleading:** A posting can show `"You match all qualifications. Nice!"` even when the job description restricts applicants to 3rd/4th-year undergraduates, requires U.S. citizenship or a security clearance, or says no visa sponsorship is available.
+2. **Filters hide good roles without explaining why:** Turning on a filter like `Internships only` or strict degree/visa matching silently drops relevant roles, without showing which single requirement excluded them.
+3. **Job titles hide what you'll actually do:** Two postings both titled `"Software Engineer Intern"` can be completely different—one frontend product work, another embedded firmware—while relevant roles with titles like `"Product Engineering Intern"` or `"Forward Deployed Engineer"` get missed by title-first search.
 
 ## FAQ
 

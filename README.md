@@ -58,18 +58,6 @@ web/
    - Lexical BM25 and dense cosine similarity rankings are fused via Reciprocal Rank Fusion (`k = 20`).
    - Top matching JD sentences are highlighted per query.
 
-## Offline Evaluation Results
-
-Evaluated on 6 representative student/AI search queries across the 32 real listings (`pipeline/evaluate.py`):
-
-| Method | MRR@5 | Recall@5 | NDCG@5 |
-| --- | ---: | ---: | ---: |
-| BM25 (Lexical) | 1.0000 | 0.8472 | 0.8597 |
-| Dense Projected (128-d) | 0.8333 | 0.8472 | 0.7805 |
-| **Hybrid RRF (BM25 + Dense)** | **1.0000** | **0.8472** | **0.8656** |
-
-- **Badge Discrepancy Audit:** Detected **4 / 7** real student-portal Handshake listings where the profile-match badge conflicted with extracted JD constraints (degree restriction, citizenship/clearance, or ambiguous citizenship).
-
 ## Running Locally
 
 ### 1. Refresh Live Handshake AI Roles, Rebuild Index & Evaluate
